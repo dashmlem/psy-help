@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const CATEGORIES = [
   {
@@ -71,22 +71,74 @@ function dayOfYear() {
   return Math.floor((now - start) / 86400000)
 }
 
+const FAV_KEY = 'favorite-tips'
+
 export default function Tips() {
   const [categoryId, setCategoryId] = useState(CATEGORIES[0].id)
+  const [randomTip, setRandomTip] = useState(null)
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(FAV_KEY)) ?? []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem(FAV_KEY, JSON.stringify(favorites))
+  }, [favorites])
+
   const daily = ALL_TIPS[dayOfYear() % ALL_TIPS.length]
+  const shown = randomTip ?? daily
+
+  const rollRandom = () => {
+    const others = ALL_TIPS.filter((t) => t.text !== shown.text)
+    setRandomTip(others[Math.floor(Math.random() * others.length)])
+  }
+
+  const isFavorite = (text) => favorites.includes(text)
+
+  const toggleFavorite = (text) => {
+    setFavorites(
+      isFavorite(text)
+        ? favorites.filter((f) => f !== text)
+        : [...favorites, text],
+    )
+  }
+
   const category = CATEGORIES.find((c) => c.id === categoryId)
+  const shownTips =
+    categoryId === 'fav'
+      ? ALL_TIPS.filter((t) => favorites.includes(t.text))
+      : category.tips.map((text) => ({ text, icon: category.icon }))
 
   return (
     <div className="exercise">
       <h1>Рекомендации</h1>
       <p className="subtitle">
         Маленькие, но рабочие привычки для спокойной жизни. Не нужно внедрять
-        все сразу — выберите одну и попробуйте неделю.
+        все сразу — выберите одну и попробуйте неделю. Понравившиеся советы
+        отмечайте сердечком 💜 — они соберутся в «Избранном».
       </p>
 
       <div className="tip-daily">
-        <div className="panel-label">💜 Совет дня</div>
-        <p className="tip-daily-text">{daily.icon} {daily.text}</p>
+        <div className="tip-daily-head">
+          <span className="panel-label">
+            {randomTip ? '🎲 Случайный совет' : '💜 Совет дня'}
+          </span>
+          <button
+            className="tip-fav"
+            onClick={() => toggleFavorite(shown.text)}
+            title={isFavorite(shown.text) ? 'Убрать из избранного' : 'В избранное'}
+            aria-label={isFavorite(shown.text) ? 'Убрать из избранного' : 'Добавить в избранное'}
+          >
+            {isFavorite(shown.text) ? '💜' : '🤍'}
+          </button>
+        </div>
+        <p className="tip-daily-text">{shown.icon} {shown.text}</p>
+        <button className="chip-btn tip-roll" onClick={rollRandom}>
+          🎲 Ещё совет
+        </button>
       </div>
 
       <div className="chip-row">
@@ -99,16 +151,39 @@ export default function Tips() {
             {c.icon} {c.label}
           </button>
         ))}
+        {favorites.length > 0 && (
+          <button
+            className={`chip-btn ${categoryId === 'fav' ? 'active' : ''}`}
+            onClick={() => setCategoryId('fav')}
+          >
+            💜 Избранное ({favorites.length})
+          </button>
+        )}
       </div>
 
-      <ul className="tip-list">
-        {category.tips.map((t, i) => (
-          <li key={i} className="tip-item">
-            <span className="tip-bullet">✦</span>
-            {t}
-          </li>
-        ))}
-      </ul>
+      {shownTips.length === 0 ? (
+        <p className="hint">Здесь пока пусто — отмечайте советы сердечком.</p>
+      ) : (
+        <ul className="tip-list">
+          {shownTips.map((t, i) => (
+            <li key={t.text} className="tip-item">
+              <span className="tip-num">{i + 1}</span>
+              <span className="tip-text">
+                {categoryId === 'fav' && `${t.icon} `}
+                {t.text}
+              </span>
+              <button
+                className="tip-fav"
+                onClick={() => toggleFavorite(t.text)}
+                title={isFavorite(t.text) ? 'Убрать из избранного' : 'В избранное'}
+                aria-label={isFavorite(t.text) ? 'Убрать из избранного' : 'Добавить в избранное'}
+              >
+                {isFavorite(t.text) ? '💜' : '🤍'}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
