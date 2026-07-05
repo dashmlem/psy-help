@@ -12,6 +12,7 @@ import Tests from './pages/Tests.jsx'
 import Articles from './pages/Articles.jsx'
 import Tips from './pages/Tips.jsx'
 import Resources from './pages/Resources.jsx'
+import SoundPanel from './SoundPanel.jsx'
 
 const PAGES = [
   { id: 'breathing', label: 'Дыхание', icon: '🌀', component: Breathing },
@@ -134,6 +135,8 @@ export default function App() {
           {dark ? '☀️' : '🌙'}
         </button>
       </div>
+
+      <SoundPanel />
     </div>
   )
 }
