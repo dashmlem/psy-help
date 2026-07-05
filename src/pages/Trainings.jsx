@@ -137,7 +137,14 @@ export default function Trainings() {
       return {}
     }
   })
-  const [activeId, setActiveId] = useState(null)
+  const [activeId, setActiveId] = useState(() => {
+    const auto = sessionStorage.getItem('auto-open-training')
+    if (auto && TRAININGS.some((t) => t.id === auto)) {
+      sessionStorage.removeItem('auto-open-training')
+      return auto
+    }
+    return null
+  })
   const [stepIndex, setStepIndex] = useState(0)
   const [finished, setFinished] = useState(false)
 

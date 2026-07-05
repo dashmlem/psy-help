@@ -63,7 +63,7 @@ const CATEGORIES = [
   },
 ]
 
-const ALL_TIPS = CATEGORIES.flatMap((c) => c.tips.map((t) => ({ ...{ text: t }, icon: c.icon })))
+const ALL_TIPS = CATEGORIES.flatMap((c) => c.tips.map((t) => ({ text: t, icon: c.icon })))
 
 function dayOfYear() {
   const now = new Date()
