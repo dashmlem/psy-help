@@ -196,10 +196,11 @@ export default function Emotions() {
                 min="1"
                 max="5"
                 value={intensities[s.word]}
+                style={{ '--fill': `${((intensities[s.word] - 1) / 4) * 100}%` }}
                 onChange={(e) =>
                   setIntensities({ ...intensities, [s.word]: Number(e.target.value) })
                 }
-                className="intensity-slider"
+                className="intensity-slider gradient-slider"
               />
             </div>
           ))}

@@ -104,11 +104,12 @@ export default function SoundPanel() {
                     <div className="sound-info">
                       <span className="sound-name">{s.label}</span>
                       <input
-                        className="sound-slider"
+                        className="sound-slider gradient-slider"
                         type="range"
                         min="0"
                         max="1"
                         step="0.01"
+                        style={{ '--fill': `${volumes[s.id] * 100}%` }}
                         value={volumes[s.id]}
                         onChange={(e) => changeVolume(s.id, Number(e.target.value))}
                         aria-label={`Громкость: ${s.label}`}

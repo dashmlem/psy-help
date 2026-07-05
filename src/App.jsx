@@ -2,9 +2,7 @@ import { useEffect, useState } from 'react'
 import Breathing from './pages/Breathing.jsx'
 import Grounding from './pages/Grounding.jsx'
 import Relaxation from './pages/Relaxation.jsx'
-import Pause from './pages/Pause.jsx'
 import Emotions from './pages/Emotions.jsx'
-import SelfCompassion from './pages/SelfCompassion.jsx'
 import Gratitude from './pages/Gratitude.jsx'
 import Calm from './pages/Calm.jsx'
 import Trainings from './pages/Trainings.jsx'
@@ -18,10 +16,8 @@ const PAGES = [
   { id: 'breathing', label: 'Дыхание', icon: '🌀', component: Breathing },
   { id: 'grounding', label: 'Заземление', icon: '🌿', component: Grounding },
   { id: 'relax', label: 'Релаксация', icon: '💆', component: Relaxation },
-  { id: 'pause', label: 'Пауза', icon: '🕯️', component: Pause },
   { id: 'calm', label: 'Покой', icon: '🌊', component: Calm },
   { id: 'emotions', label: 'Эмоции', icon: '🎨', component: Emotions },
-  { id: 'compassion', label: 'Доброта к себе', icon: '💛', component: SelfCompassion },
   { id: 'gratitude', label: 'Благодарность', icon: '✨', component: Gratitude },
   { id: 'trainings', label: 'Тренинги', icon: '🦋', component: Trainings },
   { id: 'tests', label: 'Тесты', icon: '🌡️', component: Tests },
